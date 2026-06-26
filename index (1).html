@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ann Njeri Mwai – Remote Operations | International Student Recruitment | Executive Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111110;
+      --white: #ffffff;
+      --gray-100: #f5f5f4;
+      --gray-200: #e7e7e5;
+      --gray-400: #a8a8a5;
+      --gray-600: #6b6b68;
+      --gray-800: #3a3a38;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid var(--gray-200);
+    }
+
+    .nav-name {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--gray-600);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 6rem 2rem 5rem;
+      max-width: 860px;
+      margin: 0 auto;
+      border-bottom: 0.5px solid var(--gray-200);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .role-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .role-tag {
+      font-size: 12px;
+      padding: 5px 14px;
+      border: 0.5px solid var(--gray-200);
+      border-radius: 20px;
+      color: var(--gray-600);
+    }
+
+    .hero-summary {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--gray-600);
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 26px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: opacity 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 26px;
+      background: transparent;
+      color: var(--black);
+      border: 0.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover { background: var(--gray-100); }
+
+    /* SECTIONS */
+    .section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      border-bottom: 0.5px solid var(--gray-200);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 2.5rem;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      border: 0.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 1.5rem 1.25rem;
+      border-right: 0.5px solid var(--gray-200);
+      border-bottom: 0.5px solid var(--gray-200);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-number {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.4;
+    }
+
+    /* EXPERIENCE */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-top: 0.5px solid var(--gray-200);
+    }
+
+    .exp-item:first-child { border-top: none; padding-top: 0; }
+
+    .exp-period {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-bottom: 4px;
+      padding-top: 3px;
+    }
+
+    .exp-mode {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+
+    .exp-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .exp-org {
+      font-size: 13px;
+      color: var(--gray-600);
+      margin-bottom: 10px;
+    }
+
+    .exp-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.75;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      border: 0.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .service-card {
+      padding: 1.75rem 1.5rem;
+      border-right: 0.5px solid var(--gray-200);
+      border-bottom: 0.5px solid var(--gray-200);
+      transition: background 0.2s;
+    }
+
+    .service-card:hover { background: var(--gray-100); }
+
+    .service-icon {
+      font-size: 20px;
+      color: var(--gray-400);
+      margin-bottom: 1rem;
+    }
+
+    .service-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-intro {
+      font-size: 16px;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--gray-600);
+    }
+
+    .contact-item i {
+      font-size: 16px;
+      color: var(--gray-400);
+      width: 18px;
+      text-align: center;
+    }
+
+    .contact-item a { color: var(--gray-600); }
+    .contact-item a:hover { color: var(--black); text-decoration: underline; }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      font-size: 14px;
+      font-family: inherit;
+      padding: 11px 14px;
+      border: 0.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--gray-400);
+    }
+
+    .contact-form textarea {
+      height: 110px;
+      resize: none;
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray-400);
+      border-top: 0.5px solid var(--gray-200);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 30px; }
+      .hero { padding: 4rem 1.25rem 3rem; }
+      .section { padding: 3rem 1.25rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-name">Ann Njeri Mwai</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / ABOUT -->
+  <section class="hero" id="about">
+    <p class="eyebrow">Available for remote engagements worldwide</p>
+    <h1>Ann Njeri Mwai</h1>
+    <div class="role-tags">
+      <span class="role-tag">Remote Operations</span>
+      <span class="role-tag">International Student Recruitment</span>
+      <span class="role-tag">Executive Support</span>
+      <span class="role-tag">Project Management</span>
+      <span class="role-tag">Medical Recruitment Support</span>
+    </div>
+    <p class="hero-summary">
+      I am a versatile operations and recruitment professional with over 10 years of experience across East and West Africa. I have served as a trusted right hand to business owners, senior leaders, and institutional heads — building systems that scale, leading remote teams, and delivering consistent results with full ownership and minimal supervision.
+    </p>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+      <button class="btn-secondary" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">View experience</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section">
+    <p class="section-label">By the numbers</p>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-number">10+</div><div class="stat-label">Years of experience</div></div>
+      <div class="stat"><div class="stat-number">7</div><div class="stat-label">African countries managed</div></div>
+      <div class="stat"><div class="stat-number">90%+</div><div class="stat-label">Visa approval rate</div></div>
+      <div class="stat"><div class="stat-number">50+</div><div class="stat-label">School and agent partners</div></div>
+      <div class="stat"><div class="stat-number">35%</div><div class="stat-label">Process time reduction</div></div>
+      <div class="stat"><div class="stat-number">40%</div><div class="stat-label">Enrolment growth delivered</div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <p class="section-label">Work experience</p>
+
+    <div class="exp-item">
+      <div>
+        <p class="exp-period">Feb 2026 – Present</p>
+        <p class="exp-mode">Remote · Contract</p>
+      </div>
+      <div>
+        <p class="exp-title">Recruitment & Marketing Manager, Africa Region</p>
+        <p class="exp-org">HTMi Switzerland (Hotel and Tourism Management Institute)</p>
+        <p class="exp-desc">Sole operational lead across 7 African countries. Building SOPs, managing partner agent networks, coordinating a 6-country events calendar, and delivering weekly performance reports to senior leadership — all without direct supervision.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <p class="exp-period">2023 – Feb 2026</p>
+        <p class="exp-mode">Remote</p>
+      </div>
+      <div>
+        <p class="exp-title">International Student Recruitment Consultant</p>
+        <p class="exp-org">Illume Student Services (Alexander College Canada)</p>
+        <p class="exp-desc">Managed end-to-end student recruitment pipelines, CRM records, and weekly leadership reporting. Achieved 90%+ visa approval rates. Coordinated institutional partners on intake targets, pipeline forecasting, and school outreach across East Africa.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <p class="exp-period">Apr 2023 – Aug 2023</p>
+        <p class="exp-mode">Remote</p>
+      </div>
+      <div>
+        <p class="exp-title">Virtual Assistant</p>
+        <p class="exp-org">Brushpire Limited</p>
+        <p class="exp-desc">Delivered executive-level administrative support — managing complex calendars, coordinating meetings, drafting documents, and handling confidential information. Leveraged project management tools to streamline scheduling and workflow efficiency across logistics functions.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <p class="exp-period">Sep 2021 – Mar 2023</p>
+        <p class="exp-mode">Full-time · Nairobi</p>
+      </div>
+      <div>
+        <p class="exp-title">Recruitment & Operations Officer</p>
+        <p class="exp-org">Options Education Agency</p>
+        <p class="exp-desc">Oversaw multi-institution operational workflows and developed internal tracking systems that reduced processing time by 35%. Supervised junior staff through onboarding, coaching, and performance management. Coordinated regional education fairs across multiple partner institutions.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <p class="exp-period">2016 – 2019</p>
+        <p class="exp-mode">Full-time · Nairobi</p>
+      </div>
+      <div>
+        <p class="exp-title">Student Recruitment & Visa Advisor</p>
+        <p class="exp-org">Uniserv Education</p>
+        <p class="exp-desc">Managed institutional partnerships and end-to-end client operations across East Africa. Contributed to 40% enrolment growth over two years through targeted school outreach, relationship management, and event logistics.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <p class="exp-period">Aug 2013 – Dec 2015</p>
+        <p class="exp-mode">Full-time · Malindi</p>
+      </div>
+      <div>
+        <p class="exp-title">Executive Assistant & Events Coordinator</p>
+        <p class="exp-org">Malindi Management Strategy (Casino Malindi)</p>
+        <p class="exp-desc">Provided direct executive support to senior leadership — managing complex schedules, travel itineraries, and stakeholder communications with full confidentiality. Coordinated end-to-end event logistics including budgeting, vendor management, and contract negotiations.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <p class="section-label">Services I offer</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-settings-2"></i></div>
+        <p class="service-title">Business Operations Management</p>
+        <p class="service-desc">SOP development, KPI monitoring, remote team leadership, workflow design, and cross-functional coordination for growing businesses.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-user-check"></i></div>
+        <p class="service-title">Executive & Virtual Assistance</p>
+        <p class="service-desc">Calendar and priority management, meeting coordination, report preparation, stakeholder communications, and confidential document handling.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-school"></i></div>
+        <p class="service-title">International Student Recruitment</p>
+        <p class="service-desc">End-to-end student pipeline management, visa advisory, agent and school outreach, admissions support, and intake reporting across Africa.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-clipboard-list"></i></div>
+        <p class="service-title">Project Management</p>
+        <p class="service-desc">Project planning, milestone tracking, resource coordination, stakeholder reporting, and risk management from initiation through delivery.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+        <p class="service-title">Medical Recruitment Support</p>
+        <p class="service-desc">Candidate pipeline coordination, compliance documentation, partner management, and administrative support for healthcare staffing across Africa.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-calendar-event"></i></div>
+        <p class="service-title">Events & Logistics Coordination</p>
+        <p class="service-desc">End-to-end planning and execution of education fairs, corporate events, school visits, and partner meetings across multiple countries.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <p class="section-label">Get in touch</p>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">I am open to remote engagements worldwide. Whether you are looking for an operations partner, a recruitment specialist, or executive support — I would love to hear from you.</p>
+        <div class="contact-items">
+          <div class="contact-item"><i class="ti ti-mail"></i><a href="mailto:njery.mwai@gmail.com">njery.mwai@gmail.com</a></div>
+          <div class="contact-item"><i class="ti ti-phone"></i><a href="tel:+254723670830">+254 723 670 830</a></div>
+          <div class="contact-item"><i class="ti ti-phone"></i><a href="tel:+254795680508">+254 795 680 508</a></div>
+          <div class="contact-item"><i class="ti ti-map-pin"></i> Nairobi, Kenya</div>
+          <div class="contact-item"><i class="ti ti-world"></i> Available for remote roles globally</div>
+          <div class="contact-item"><i class="ti ti-brand-linkedin"></i><a href="https://www.linkedin.com/in/annmwai/" target="_blank" rel="noopener">linkedin.com/in/annmwai</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <p style="font-size:15px; color: var(--gray-600); line-height:1.8; margin-bottom: 1rem;">Click the button below to open my contact form. I will get back to you as soon as possible.</p>
+          <a href="https://form.typeform.com/to/RMhsDzIo" target="_blank" rel="noopener" style="display:inline-block;">
+            <button class="btn-primary" style="width:100%; padding: 14px 26px; font-size:14px;">Open contact form</button>
+          </a>
+          <p style="font-size:12px; color: var(--gray-400); margin-top: 12px;">Opens in a new tab. You can also reach me directly at <a href="mailto:njery.mwai@gmail.com" style="color: var(--gray-600);">njery.mwai@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Ann Njeri Mwai &nbsp;·&nbsp; Nairobi, Kenya &nbsp;·&nbsp; Available worldwide &nbsp;·&nbsp; 2026
+  </footer>
+
+</body>
+</html>
